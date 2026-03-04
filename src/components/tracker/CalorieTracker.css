@@ -1,0 +1,538 @@
+.tracker-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.log-section {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    margin-top: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.log-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--bg-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.2s ease;
+}
+
+.log-item:last-child {
+    border-bottom: none;
+}
+
+.log-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.meal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meal-name {
+    font-weight: 500;
+}
+
+.meal-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.meal-macros {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.calorie-value {
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+.delete-btn {
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.log-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+}
+
+/* Search Section */
+.search-container {
+    display: flex;
+    gap: 16px;
+    margin: 32px 0;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.search-input-wrapper.focused {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    padding: 10px 16px 10px 48px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.add-food-btn {
+    background-color: var(--accent-primary);
+    color: var(--bg-primary);
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.add-food-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+    filter: brightness(1.1);
+}
+
+.add-food-btn:active {
+    transform: translateY(0);
+}
+
+/* Suggestions Dropdown */
+.suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    z-index: 50;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.2s ease;
+}
+
+.suggestion-item {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.suggestion-item .food-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.suggestion-item .food-cal {
+    font-size: 0.875rem;
+    color: var(--accent-primary);
+}
+
+.suggestion-item svg {
+    color: var(--text-muted);
+}
+
+/* Responsiveness */
+@media (max-width: 640px) {
+    .search-container {
+        flex-direction: column;
+    }
+
+    .add-food-btn {
+        width: 100%;
+        padding: 14px;
+        justify-content: center;
+    }
+
+    .log-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .meal-macros {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Polished Search & Mood Section */
+.search-section-interactive {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.mood-selection-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.mood-selection-card p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.mood-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+}
+
+.mood-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mood-pill:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+}
+
+.mood-pill.active {
+    background-color: rgba(74, 222, 128, 0.1);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.15);
+    animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mood-emoji {
+    font-size: 1.5rem;
+}
+
+.mood-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Enhanced Mood Insights */
+.insights-header {
+    margin-bottom: 24px;
+}
+
+.insights-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.insights-header p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.insight-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-md);
+}
+
+.insight-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.insight-card.highlight {
+    background: linear-gradient(135deg, var(--glass-bg) 0%, rgba(74, 222, 128, 0.1) 100%);
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.insight-visual {
+    width: 60px;
+    height: 60px;
+    background-color: var(--bg-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.insight-visual.tip {
+    background-color: rgba(74, 222, 128, 0.1);
+}
+
+.insight-emoji {
+    font-size: 2rem;
+}
+
+.insight-content h4 {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.insight-content p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.meal-mood {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: var(--bg-tertiary);
+    border-radius: 50%;
+    font-size: 1rem;
+    margin-left: 8px;
+}
+
+/* Mood Recipe Discovery (Premium Visual) */
+.mood-recipe-discovery {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.mood-recipe-discovery h4 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.mood-recipe-discovery p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.discovery-mood-selector {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.discovery-mood-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: var(--glass-blur);
+}
+
+.discovery-mood-pill:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.discovery-mood-pill.active {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.15);
+}
+
+.discovery-emoji {
+    font-size: 1.25rem;
+}
+
+.discovery-mood-pill .discovery-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: none;
+    letter-spacing: normal;
+    opacity: 1;
+}
+
+.mood-discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.mood-discovery-card.large {
+    height: 240px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+}
+
+.card-overlay.highlight {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 24px;
+    backdrop-filter: blur(0px);
+    transition: all 0.4s ease;
+}
+
+.mood-discovery-card.large:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--accent-primary);
+    box-shadow: 0 12px 32px -8px rgba(74, 222, 128, 0.4);
+}
+
+.mood-discovery-card.large:hover .card-overlay.highlight {
+    background: linear-gradient(to bottom, rgba(74, 222, 128, 0.1) 0%, rgba(0, 0, 0, 1) 100%);
+    backdrop-filter: blur(2px);
+}
+
+.recipe-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    transition: transform 0.3s ease;
+}
+
+.view-recipe {
+    font-size: 0.875rem;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .discovery-mood-selector {
+        gap: 8px;
+    }
+
+    .discovery-mood-pill {
+        padding: 8px 16px;
+    }
+
+    .mood-discovery-card.large {
+        height: 200px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .search-section-interactive {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .mood-options-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
